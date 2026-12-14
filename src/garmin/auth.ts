@@ -69,17 +69,19 @@ export class TokenManager {
   private async exchange(): Promise<AccessToken> {
     const response = await this.fetchFn(this.baseUrl + TOKEN_PATH, {
       method: 'POST',
+      redirect: 'error',
       headers: { Accept: '*/*', Authorization: `ApiKey ${this.apiKey}` },
       signal: AbortSignal.timeout(GARMIN_TIMEOUT_MS),
     });
     const text = await response.text();
     if (!response.ok) {
-      throw new GarminApiError(response.status, 'POST', TOKEN_PATH, text);
+      throw new GarminApiError(response.status, 'POST', TOKEN_PATH, '');
     }
     const value = extractToken(text);
     if (!JWT_SHAPE.test(value)) {
       // E.g. an HTML maintenance page served with 200. Never cache it, and don't echo it back.
-      const contentType = response.headers.get('content-type') ?? 'unknown content type';
+      const header = response.headers.get('content-type') ?? '';
+      const contentType = header.startsWith('text/html') ? 'text/html' : 'unexpected content type';
       throw new GarminApiError(
         response.status,
         'POST',
