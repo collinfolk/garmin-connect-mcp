@@ -93,7 +93,7 @@ export function createHttpHandler(options: HttpHandlerOptions = {}): (request: R
         mcp = createMcpHandler(
           ({ requestInfo }) => createGarminServer(ctx, { publicOrigin: requestInfo ? new URL(requestInfo.url).origin : undefined }),
           {
-            onerror: (error) => console.error(`[${SERVER_NAME}] ${error.message}`),
+            onerror: () => console.error(`[${SERVER_NAME}] MCP request failed`),
           },
         );
       } catch (error) {
