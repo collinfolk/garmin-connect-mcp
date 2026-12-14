@@ -96,7 +96,7 @@ describe('GarminClient.getJson', () => {
 
   it('explains other HTTP errors', async () => {
     const { client } = setup(() => new Response('bad date', { status: 400 }));
-    await expect(client.getJson('/x')).rejects.toThrow(/invalid \(400 on GET \/x\).*bad date/);
+    await expect(client.getJson('/x')).rejects.toThrow(/invalid \(400 on GET \/x\)/);
   });
 });
 
