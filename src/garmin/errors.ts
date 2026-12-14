@@ -64,10 +64,9 @@ export function describeError(error: unknown): string {
       return `Garmin did not respond within ${GARMIN_TIMEOUT_MS / 1000} seconds. Try again in a moment, or request a smaller date range.`;
     }
     if (error instanceof TypeError && /fetch failed|network|error sending request/i.test(error.message)) {
-      const cause = error.cause instanceof Error ? ` (${error.cause.message})` : '';
-      return `Could not reach Garmin${cause}. Check the network connection and try again.`;
+      return 'Could not reach Garmin. Check the network connection and try again.';
     }
-    return error.message;
+    return 'The Garmin request failed. Try again or use a smaller date range.';
   }
-  return String(error);
+  return 'The Garmin request failed.';
 }
