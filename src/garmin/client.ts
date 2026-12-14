@@ -78,7 +78,8 @@ export class GarminClient {
       ({ response } = await this.attempt(url, accept));
     }
     if (!response.ok) {
-      throw new GarminApiError(response.status, 'GET', path, await response.text());
+      await response.body?.cancel();
+      throw new GarminApiError(response.status, 'GET', path, '');
     }
     return response;
   }
@@ -87,6 +88,7 @@ export class GarminClient {
     const token = await this.tokens.getToken();
     const response = await this.fetchFn(url, {
       method: 'GET',
+      redirect: 'error',
       headers: { Accept: accept, Authorization: `Bearer ${token}` },
       signal: AbortSignal.timeout(GARMIN_TIMEOUT_MS),
     });
